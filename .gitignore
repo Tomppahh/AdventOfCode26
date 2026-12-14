@@ -1,0 +1,12 @@
+# Puzzle input/test data
+*.txt
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+
+# Compiled binaries (any day folder: A1/main, A5/main, ...)
+*/main
+*.o
+*.exe
