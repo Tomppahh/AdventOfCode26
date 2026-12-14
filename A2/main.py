@@ -27,7 +27,9 @@ def iterateTestData():
     with open(path, "r") as file:
         program = file.readline().strip()
         order = {ch: i for i, ch in enumerate("rvbgyo")}
-        program = "".join(sorted(program, key=lambda ch: order[ch]))
+        program = "".join(
+            sorted(program, key=lambda ch: order[ch])
+        )  # remove lines 29 and 30 for part 1, this is part 2 stuff
     print(program)
     sumOfDistances += distanceFunc("r", program[0])
     for n in range(len(program) - 1):
