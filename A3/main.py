@@ -77,27 +77,41 @@ def findSquare(grid):
             xcord = indexofcell
             if leftupper == "#":
                 print("First corner of a square found! Coordinates: ", ycord, xcord)
-                restoftherow = row[xcord + 1 :]
 
-                for rightupperx, rightupper in enumerate(restoftherow):
-                    rightupperx += xcord + 1
-                    if rightupper == "#":
-                        sideLength = rightupperx - xcord
-                        print(
-                            "Second corner of a square found! Coordinates: ",
-                            ycord,
-                            rightupperx,
-                        )
-                        print(
-                            "Side length of the square that we found is: ", sideLength
-                        )
-                        leftbottomY = ycord + sideLength
-                        if len(grid) > leftbottomY and (
-                            grid[leftbottomY][xcord] == "#"
-                            and grid[leftbottomY][xcord + sideLength] == "#"
-                        ):
-                            print("WE HAVE FOUND A SQUARE JIPII!")
-                            squarecounter += 1
+                for rightupperx in range(xcord + 1, len(row)):
+                    for rightuppery in range(ycord, len(grid)):
+                        if len(grid) <= rightuppery or rightuppery < 0:
+                            continue
+                        if len(row) <= rightupperx or rightupperx < 0:
+                            continue
+                        if grid[rightuppery][rightupperx] == "#":
+                            print(
+                                "Second corner of a square found! Coordinates: ",
+                                ycord,
+                                rightupperx,
+                            )
+                            vx = -(rightuppery - ycord)
+                            vy = rightupperx - xcord
+                            leftbottomY = ycord + vy
+                            leftbottomX = xcord + vx
+                            rightbottomY = rightuppery + vy
+                            rightbottomX = rightupperx + vx
+                            if len(grid) <= leftbottomY or leftbottomY < 0:
+                                continue
+                            if len(grid) <= rightbottomY or rightbottomY < 0:
+                                continue
+                            if len(row) <= rightbottomX or rightbottomX < 0:
+                                continue
+                            if len(row) <= leftbottomX or leftbottomX < 0:
+                                continue
+
+                            if (
+                                grid[leftbottomY][leftbottomX] == "#"
+                                and grid[rightbottomY][rightbottomX] == "#"
+                            ):
+                                print("WE HAVE FOUND A SQUARE JIPII!")
+                                squarecounter += 1
+
     return squarecounter
 
 
