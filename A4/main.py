@@ -1,12 +1,17 @@
 from pathlib import Path
-from signal import valid_signals
 
 
 def barcode_reader():
     path = Path(__file__).parent / "testdata.txt"
-    with open(path, "r") as file:
-        for line in file:
-            yield line.strip()  # or just yield line if you want raw lines
+    return "".join(path.read_text().split())
+
+
+# Part 1 reader: yield each barcode line separately instead of joining them.
+# def barcode_reader():
+#     path = Path(__file__).parent / "testdata.txt"
+#     with open(path, "r") as file:
+#         for line in file:
+#             yield line.strip()
 
 
 def analyze(barcode):
@@ -76,18 +81,24 @@ def minimal_instruction_count(barcode):
 
 
 def main():
-    total_instructions = 0
-    reader = barcode_reader()
-    for barcode in reader:
-        analysis = analyze(barcode)
-        count = minimal_instruction_count(barcode)
-        total_instructions += count
-        print(
-            f"Barcode: {analysis['barcode']}, First letter: {analysis['firstLetter']}, "
-            f"All letters: {analysis['letterPattern']}, length: {analysis['length']}, "
-            f"reconstructed: {analysis['reconstructed_pattern']}, minimal instructions: {count}"
-        )
-    print(f"Total minimal instructions: {total_instructions}")
+    # Part 1: treat each line as a separate barcode and add their counts.
+    # total_instructions = 0
+    # for barcode in barcode_reader():
+    #     count = minimal_instruction_count(barcode)
+    #     total_instructions += count
+    #     print(f"Barcode: {barcode}, minimal instructions: {count}")
+    # print(f"Total minimal instructions: {total_instructions}")
+
+    # Part 2: treat all lines as one continuous barcode.
+    barcode = barcode_reader()
+    analysis = analyze(barcode)
+    count = minimal_instruction_count(barcode)
+
+    print(
+        f"Barcode: {analysis['barcode']}, First letter: {analysis['firstLetter']}, "
+        f"All letters: {analysis['letterPattern']}, length: {analysis['length']}, "
+        f"reconstructed: {analysis['reconstructed_pattern']}, minimal instructions: {count}"
+    )
 
 
 main()
